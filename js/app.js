@@ -166,7 +166,7 @@ function gcalUrl({ title, key, min, dur, details }) {
     + '&ctz=America/Sao_Paulo';
 }
 function downloadIcs(events, name = 'ortoclin-consulta.ics') {
-  const stamp = gfmt(new Date());
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ortoclin//Amostra//PT-BR', 'CALSCALE:GREGORIAN'];
   events.forEach((ev, i) => {
     const [s, e] = evDates(ev.key, ev.min, ev.dur);
