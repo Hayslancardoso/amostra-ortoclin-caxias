@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tratamentos · Ortoclin Odontologia em Caxias do Sul</title>
+<meta name="description" content="Implantes, protocolo, prótese fixa, aparelhos, facetas, clareamento, canal e clínico geral na Ortoclin Odontologia, Centro de Caxias do Sul.">
+<meta name="theme-color" content="#0A1B38">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>try{if(!localStorage.getItem('oc_session')&&!/[?&]demo=1/.test(location.search)){location.replace('login.html?next='+encodeURIComponent(location.pathname.split('/').pop()||'index.html'))}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body data-page="servicos">
+<div id="nav"></div>
+<main>
+  <section class="phero">
+    <div class="wrap phero__grid">
+      <div>
+        <span class="eyebrow" data-reveal>Tratamentos</span>
+        <h1 class="h1" data-reveal style="--d:.08s">Do implante ao <em>clareamento</em>, num só lugar.</h1>
+        <p class="lead" data-reveal style="--d:.16s">Filtre por área, veja duração e valor de referência e agende direto o tratamento que procura.</p>
+      </div>
+      <div class="arch" data-reveal="zoom"><img src="img/familia.webp" alt="Família de três gerações sorrindo" width="1600" height="1000"></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="chips" id="schips"><button class="chip is-on" type="button" data-cat="all">Todos</button><button class="chip" type="button" data-cat="implantes">Implantes e prótese</button><button class="chip" type="button" data-cat="ortodontia">Ortodontia</button><button class="chip" type="button" data-cat="estetica">Estética</button><button class="chip" type="button" data-cat="clinico">Clínico geral</button></div>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><small class="muted" id="scount"></small><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input class="inp" id="sq" type="search" placeholder="Buscar tratamento" aria-label="Buscar tratamento"></label></div>
+      </div>
+      <div class="sgrid" id="sgrid"></div>
+      <p class="empty" id="sempty" hidden>Nenhum tratamento com esse nome. Tente “implante”, “aparelho” ou “canal”.</p>
+      <p class="note">Valores de referência fictícios, apenas para demonstração.</p>
+    </div>
+  </section>
+
+  <section class="sec paper">
+    <div class="wrap">
+      <div class="shead"><div><span class="eyebrow" data-reveal>Guia rápido</span><h2 class="h2" data-reveal style="--d:.08s">Não sabe <em>por onde começar</em>?</h2></div><p class="lead" data-reveal>Encontre a sua situação e veja o caminho mais comum. Quem decide o plano é a avaliação.</p></div>
+      <div class="tscroll" data-reveal>
+        <table class="ctable">
+          <thead><tr><th>O que você sente</th><th>Caminho mais comum</th><th>Tempo médio</th><th class="c">Próximo passo</th></tr></thead>
+          <tbody>
+            <tr><td>Perdi um dente</td><td>Implante dentário com coroa</td><td>4 a 7 meses</td><td class="c"><a class="link" href="orcamento.html?t=implante">Simular</a></td></tr>
+            <tr><td>Uso dentadura e ela solta</td><td>Protocolo fixo sobre implantes</td><td>4 a 8 meses</td><td class="c"><a class="link" href="orcamento.html?t=protocolo">Simular</a></td></tr>
+            <tr><td>Dente quebrado ou muito desgastado</td><td>Coroa ou prótese fixa</td><td>2 a 4 semanas</td><td class="c"><a class="link" href="orcamento.html?t=protese">Simular</a></td></tr>
+            <tr><td>Dentes tortos ou mordida errada</td><td>Aparelho ortodôntico</td><td>12 a 24 meses</td><td class="c"><a class="link" href="agenda.html?serv=aparelho">Agendar</a></td></tr>
+            <tr><td>Dentes manchados ou com formato que incomoda</td><td>Clareamento ou facetas</td><td>2 a 6 semanas</td><td class="c"><a class="link" href="orcamento.html?t=facetas">Simular</a></td></tr>
+            <tr><td>Dor forte ou sensibilidade</td><td>Avaliação e, se preciso, canal</td><td>1 a 2 consultas</td><td class="c"><a class="link" href="agenda.html?serv=endodontia">Agendar</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cta" data-reveal>
+        <i data-arc="" data-col="#DDA47F" data-w=".8"></i>
+        <div style="position:relative"><span class="eyebrow">Primeiro passo</span><h2 class="h2" style="margin:16px 0 22px;max-width:15ch">Uma avaliação para sair com o <em>plano na mão</em>.</h2>
+          <a class="btn btn--cream" href="agenda.html?serv=avaliacao">Agendar avaliação<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="cta__info"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Exame clínico e radiografia</b>Tudo explicado sem pressa</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Plano e investimento por escrito</b>Sem compromisso de fechar</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="foot"></div>
+</body>
+</html>

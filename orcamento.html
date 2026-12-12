@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador de investimento · Ortoclin Odontologia</title>
+<meta name="description" content="Simule o investimento em implantes, protocolo, prótese fixa, facetas, aparelho e clareamento, com parcelamento. Valores de demonstração.">
+<meta name="theme-color" content="#0A1B38">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>try{if(!localStorage.getItem('oc_session')&&!/[?&]demo=1/.test(location.search)){location.replace('login.html?next='+encodeURIComponent(location.pathname.split('/').pop()||'index.html'))}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body data-page="orcamento">
+<div id="nav"></div>
+<main>
+  <section class="phero" style="padding-bottom:50px">
+    <i data-arc="phero__arc" data-w="1"></i>
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Simulador de investimento</span>
+      <h1 class="h1" data-reveal style="--d:.08s">Planeje o seu sorriso <em>sem susto</em>.</h1>
+      <p class="lead" data-reveal style="--d:.16s">Escolha o tratamento, a quantidade e a forma de pagamento. O resumo ao lado se atualiza na hora e pode ser salvo na sua área.</p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap simgrid">
+      <div class="panel" data-reveal>
+        <div class="qblock"><b><span>1</span>Tratamento</b><div class="pick" id="tpick"></div></div>
+        <div class="qblock"><b><span>2</span>Quantidade</b>
+          <div id="qtyBlock"><div class="qty"><button type="button" id="qMinus" aria-label="Diminuir">−</button><output id="qOut">1</output><button type="button" id="qPlus" aria-label="Aumentar">+</button><small id="qUn">dente</small></div></div>
+          <p class="muted" id="qtyFixed" style="display:none">Valor do tratamento completo, sem contar por dente.</p></div>
+        <div class="qblock"><b><span>3</span>Forma de pagamento</b><div class="seg" id="paySeg"></div><p class="note">À vista com 5% de desconto ou parcelado sem juros (condições de exemplo).</p></div>
+      </div>
+      <aside class="receipt dark" data-reveal style="--d:.1s">
+        <i data-arc="" data-col="#DDA47F" data-w="1"></i>
+        <span class="eyebrow">Resumo</span><h3 style="margin-top:10px">Sua simulação</h3>
+        <div class="receipt__rows" id="rRows"></div>
+        <small class="muted">Investimento de referência</small>
+        <div class="receipt__total" id="rTot">R$ 0</div>
+        <div class="receipt__par" id="rPar"></div>
+        <button class="btn btn--copper btn--block" type="button" id="rSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Salvar na minha área</button>
+        <a class="btn btn--ghost btn--block" id="rAgenda" href="agenda.html?serv=avaliacao" style="margin-top:10px">Agendar avaliação</a>
+        <p class="note">Valores fictícios para demonstração. O valor real só é definido depois da avaliação e dos exames.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+<div id="foot"></div>
+</body>
+</html>
