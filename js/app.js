@@ -229,7 +229,7 @@ function modal(html, wide = false) {
 const QUICK = ['Quero agendar avaliação', 'Valores de implante', 'Horários', 'Endereço'];
 function botReply(t) {
   t = t.toLowerCase();
-  if (/agend|marcar|consulta|avalia/.test(t)) return 'Claro! Você escolhe dia e horário direto na <a class="link" href="agenda.html">agenda online</a>. Leva menos de um minuto.';
+  if (/agend|marcar|consulta|avalia/.test(t)) return 'Claro! Você escolhe dia e horário direto na <a class="link" href="agenda.html?demo=1">agenda online</a>. Leva menos de um minuto.';
   if (/implant|valor|pre[cç]o|quanto|custa|or[cç]amento/.test(t)) return 'Cada caso é planejado na avaliação, com tomografia. Para ter uma ideia, use o <a class="link" href="orcamento.html">simulador de investimento</a> (valores fictícios nesta demonstração).';
   if (/hor[aá]|abre|fecha|s[aá]bado|funciona/.test(t)) return 'Segunda a quinta: 8h30 às 11h45 e 13h30 às 19h. Sexta: até 18h. Sábado: 8h30 às 12h.';
   if (/ender|onde|local|fica|chegar/.test(t)) return `Estamos na ${CL.end}, ${CL.cidade.replace(/ · /g, ', ')}. <a class="link" href="${CL.maps}" target="_blank" rel="noopener">Ver no mapa</a>`;
@@ -253,22 +253,23 @@ function openChat() {
 
 /* ---------- Cabeçalho, menu, rodapé ---------- */
 const LINKS = [['servicos.html', 'Tratamentos', 'servicos'], ['implantes.html', 'Implantes', 'implantes'], ['orcamento.html', 'Simulador', 'orcamento'], ['depoimentos.html', 'Depoimentos', 'depoimentos'], ['sobre.html', 'A clínica', 'sobre'], ['contato.html', 'Contato', 'contato'], ['painel.html', 'Painel', 'painel']];
+const demoHref = h => (DEMO || PAGE === 'home') && h !== 'index.html' ? h + (h.includes('?') ? '&' : '?') + 'demo=1' : h;
 function renderNav() {
   const host = $('#nav'); if (!host) return;
   const u = auth.user() || { nome: '', email: '' };
   host.outerHTML = `<header class="nav" id="topnav">
     <a class="nav__logo" href="index.html" aria-label="Ortoclin Odontologia, página inicial"><img class="lg-n" src="img/logo-navy.png" alt="Ortoclin Odontologia" width="164" height="40"><img class="lg-c" src="img/logo-creme.png" alt="" width="164" height="40"></a>
-    <nav class="nav__links" aria-label="Principal">${LINKS.map(([h, l, k]) => `<a href="${h}" class="${k === PAGE ? 'is-on' : ''}">${l}</a>`).join('')}</nav>
+    <nav class="nav__links" aria-label="Principal">${LINKS.map(([h, l, k]) => `<a href="${demoHref(h)}" class="${k === PAGE ? 'is-on' : ''}">${l}</a>`).join('')}</nav>
     <div class="nav__acts">
-      <a class="btn btn--navy btn--sm" href="agenda.html">${ic('cal')}Agendar</a>
+      <a class="btn btn--navy btn--sm" href="${demoHref('agenda.html')}">${ic('cal')}Agendar</a>
       <div class="userbox"><button class="av" id="avbtn" aria-haspopup="true" aria-expanded="false" aria-label="Minha conta">${esc(initials(u.nome))}</button>
         <div class="drop" id="drop"><div class="drop__who"><b>${esc(u.nome)}</b><small>${esc(u.email)}</small></div>
-          <a href="painel.html?v=paciente">${ic('user')}Minha área</a><a href="painel.html">${ic('chart')}Painel da clínica</a><a href="agenda.html">${ic('cal')}Novo agendamento</a><button type="button" data-logout>${ic('out')}Sair</button></div></div>
+          <a href="${demoHref('painel.html?v=paciente')}">${ic('user')}Minha área</a><a href="${demoHref('painel.html')}">${ic('chart')}Painel da clínica</a><a href="${demoHref('agenda.html')}">${ic('cal')}Novo agendamento</a><button type="button" data-logout>${ic('out')}Sair</button></div></div>
       <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">${ic('menu')}</button>
     </div></header>
     <div class="mnav" id="mnav" aria-hidden="true"><img class="mnav__logo" src="img/logo-creme.png" alt="Ortoclin"><button class="mnav__close" id="mclose" aria-label="Fechar menu">${ic('x')}</button>
-      ${[['index.html', 'Início', 'home'], ...LINKS].map(([h, l, k], i) => `<a class="mlink ${k === PAGE ? 'is-on' : ''}" href="${h}">${l}<small>${pad(i + 1)}</small></a>`).join('')}
-      <div class="mnav__foot"><a class="btn btn--cream" href="agenda.html">${ic('cal')}Agendar avaliação</a><button class="btn btn--ghost" type="button" data-logout style="border-color:var(--line-d)">${ic('out')}Sair</button></div>
+      ${[['index.html', 'Início', 'home'], ...LINKS].map(([h, l, k], i) => `<a class="mlink ${k === PAGE ? 'is-on' : ''}" href="${demoHref(h)}">${l}<small>${pad(i + 1)}</small></a>`).join('')}
+      <div class="mnav__foot"><a class="btn btn--cream" href="${demoHref('agenda.html')}">${ic('cal')}Agendar avaliação</a><button class="btn btn--ghost" type="button" data-logout style="border-color:var(--line-d)">${ic('out')}Sair</button></div>
     </div>`;
   const nav = $('#topnav'), onS = () => nav.classList.toggle('is-scrolled', scrollY > 30);
   addEventListener('scroll', onS, { passive: true }); onS();
@@ -292,7 +293,7 @@ function renderFoot() {
     <div class="foot__grid">
       <div class="foot__brand"><img src="img/logo-creme.png" alt="Ortoclin Odontologia" width="188" height="46"><p>Mais de 19 anos transformando sorrisos no Centro de Caxias do Sul. Implantes, aparelhos, facetas e prótese fixa com atendimento individualizado.</p>
         <a class="link" href="${CL.ig}" target="_blank" rel="noopener">${ic('ig')}@ortoclin.oficial</a></div>
-      <div><h5>Navegue</h5><ul>${[['index.html', 'Início'], ...LINKS.slice(0, 6)].map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}<li><a href="agenda.html">Agenda online</a></li></ul></div>
+      <div><h5>Navegue</h5><ul>${[['index.html', 'Início'], ...LINKS.slice(0, 6)].map(([h, l]) => `<li><a href="${demoHref(h)}">${l}</a></li>`).join('')}<li><a href="${demoHref('agenda.html')}">Agenda online</a></li></ul></div>
       <div><h5>Visite</h5><ul><li>${CL.end}</li><li>${CL.cidade}</li><li style="margin-top:8px">${CL.tel}</li><li><a class="link" href="${CL.maps}" target="_blank" rel="noopener">${ic('pin')}Ver no Google Maps</a></li></ul></div>
       <div><h5>Horários</h5><span class="open-badge ${os.open ? '' : 'is-closed'}"><i></i>${os.txt}</span>${hoursHtml()}</div>
     </div>
@@ -380,7 +381,7 @@ PAGES.home = () => {
   $('#tNext').addEventListener('click', () => tr.scrollBy({ left: 430, behavior: 'smooth' }));
   // mini simulador
   const st = { t: 'implante' }, r = $('#simQty');
-  const calc = () => { const s = sv(st.t), q = +r.value, tot = s.preco * q; $('#simQtyOut').textContent = q; $('#simUn').textContent = q > 1 ? s.un + 's' : s.un; $('#simTot').textContent = brl(tot); $('#simPar').textContent = `ou 12× de ${brl(Math.ceil(tot / 12))}`; $('#simGo').href = `orcamento.html?t=${st.t}&q=${q}`; };
+  const calc = () => { const s = sv(st.t), q = +r.value, tot = s.preco * q; $('#simQtyOut').textContent = q; $('#simUn').textContent = q > 1 ? s.un + 's' : s.un; $('#simTot').textContent = brl(tot); $('#simPar').textContent = `ou 12× de ${brl(Math.ceil(tot / 12))}`; $('#simGo').href = `orcamento.html?demo=1&t=${st.t}&q=${q}`; };
   $$('#simSeg button').forEach(b => b.addEventListener('click', () => { $$('#simSeg button').forEach(x => x.classList.toggle('is-on', x === b)); st.t = b.dataset.t; calc(); }));
   r.addEventListener('input', calc); calc();
 };
@@ -552,7 +553,7 @@ PAGES.agenda = () => {
         <p class="muted" style="margin-top:8px">${s.nome} com ${p.nome}<br>${fmtLong(d)} às ${hm(b.min)}</p>
         <div class="done__acts"><a class="gbtn" id="gcalLink" href="${gcalUrl(bookingEvent(b))}" target="_blank" rel="noopener">${GLOGO}Adicionar ao Google Agenda</a>
         <button class="btn btn--ghost" type="button" id="icsBtn">${ic('down')}Baixar arquivo .ics</button>
-        <a class="btn btn--cream" href="painel.html?v=paciente">Ver na minha área${ic('arrow', 'go')}</a>
+        <a class="btn btn--cream" href="${demoHref('painel.html?v=paciente')}">Ver na minha área${ic('arrow', 'go')}</a>
         <button class="link" type="button" id="again" style="justify-self:center;color:var(--cream);margin-top:6px">Fazer outro agendamento</button></div>
         <p class="note">Simulação: a clínica não recebe este pedido e nenhum horário real é reservado.</p></div>`;
       $('#icsBtn').addEventListener('click', () => { downloadIcs([bookingEvent(b)]); toast('Arquivo .ics gerado', 'Abra para adicionar em qualquer agenda.', 'ok'); });
